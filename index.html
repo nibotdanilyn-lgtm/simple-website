@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Danilyn Nibot | Web + File Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Make page fixed, no scroll */
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            height: 100%;
+        }
+
+        /* Main website card - fixed height, no scroll */
+        .website-card {
+            max-width: 1300px;
+            width: 100%;
+            height: 90vh;
+            max-height: 700px;
+            background-color: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== HEADER SECTION ========== */
+        .website-header {
+            background-color: #ff69b4;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid #3b82f6;
+            flex-shrink: 0;
+        }
+
+        .website-header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        .info-block {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .info-block strong {
+            font-weight: 700;
+        }
+
+        /* ========== MAIN CONTENT AREA - SIDE BY SIDE ========== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            padding: 1.8rem 2rem;
+            gap: 2rem;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        /* LEFT COLUMN: Picture + file server caption */
+        .left-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .profile-container {
+            max-width: 260px;
+            width: 100%;
+            background-color: #fce4f0;
+            border-radius: 50%;
+            padding: 10px;
+            border: 4px solid #3b82f6;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-pic {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            background-color: #ffe0f0;
+        }
+
+        .image-source {
+            background-color: #eef2ff;
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #1e3a8a;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .image-source span {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.15rem 0.5rem;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            margin-left: 5px;
+        }
+
+        /* RIGHT COLUMN: BIOGRAPHY */
+        .right-column {
+            flex: 1.4;
+            display: flex;
+            flex-direction: column;
+            background-color: #fce4f0;
+            border-left: 5px solid #3b82f6;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            gap: 1rem;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        .right-column::-webkit-scrollbar {
+            width: 5px;
+        }
+        .right-column::-webkit-scrollbar-track {
+            background: #ffe0f0;
+            border-radius: 10px;
+        }
+        .right-column::-webkit-scrollbar-thumb {
+            background: #ff69b4;
+            border-radius: 10px;
+        }
+
+        .bio-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #c2410c;
+            border-bottom: 2px solid #ff69b4;
+            padding-bottom: 6px;
+        }
+
+        .bio-text {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #2c3e66;
+            text-align: justify;
+        }
+
+        .more-btn {
+            background-color: #3b82f6;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: fit-content;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-top: 0.5rem;
+        }
+
+        .more-btn:hover {
+            background-color: #ff69b4;
+            transform: scale(1.02);
+        }
+
+        /* Modal (popup) for "More about her" - NOT SCROLLABLE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: white;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 28px;
+            padding: 1.8rem;
+            text-align: left;
+            border-top: 8px solid #ff69b4;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-content h3 {
+            color: #ff69b4;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Image container - shows full picture without cropping */
+        .modal-img-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0.8rem 0;
+            background-color: #fce4f0;
+            border-radius: 20px;
+            padding: 10px;
+            border: 2px solid #ff69b4;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: auto;
+            max-height: 260px;
+            object-fit: contain;
+            border-radius: 16px;
+            display: block;
+        }
+
+        .modal-content p {
+            color: #2c3e66;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            max-height: none;
+            overflow: visible;
+        }
+
+        .close-modal {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            align-self: flex-end;
+        }
+
+        .close-modal:hover {
+            background-color: #ff69b4;
+        }
+
+        .website-footer {
+            background-color: #ff69b4;
+            padding: 0.6rem;
+            text-align: center;
+            color: white;
+            font-size: 0.7rem;
+            border-top: 2px solid #3b82f6;
+            flex-shrink: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .main-content {
+                padding: 1.2rem;
+                gap: 1.2rem;
+            }
+            .bio-text {
+                font-size: 0.85rem;
+            }
+            .bio-title {
+                font-size: 1.1rem;
+            }
+            .profile-container {
+                max-width: 200px;
+            }
+            .website-header h1 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .main-content {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            .right-column {
+                overflow-y: auto;
+            }
+            .left-column {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .profile-container {
+                max-width: 140px;
+            }
+        }
+
+        /* Ensure modal content fits without scroll on all screen sizes */
+        @media (max-height: 650px) {
+            .modal-content {
+                padding: 1.2rem;
+            }
+            .modal-img {
+                max-height: 180px;
+            }
+            .modal-content p {
+                font-size: 0.85rem;
+                margin-bottom: 0.5rem;
+            }
+            .modal-content h3 {
+                font-size: 1.2rem;
+                margin-bottom: 0.4rem;
+            }
+            .modal-img-container {
+                margin: 0.4rem 0;
+                padding: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="website-card">
+    <!-- HEADER: Name + Year & Section -->
+    <div class="website-header">
+        <h1>My Simple Website</h1>
+        <div class="header-row">
+            <div class="info-block"><strong>Name:</strong> Danilyn Jugno Nibot</div>
+            <div class="info-block"><strong>Year & Section:</strong> BSIT III - F1</div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT: Picture (Left) + Biography Container (Right) -->
+    <div class="main-content">
+        <!-- LEFT: Profile Picture from FILE SERVER (Cloudinary) -->
+        <div class="left-column">
+            <div class="profile-container">
+                <img class="profile-pic" 
+                     src="https://res.cloudinary.com/dbx0pwzzz/image/upload/q_auto/f_auto/v1776351177/668128271_1511675363707144_332734764837702577_n_z1qxyr.jpg" 
+                     alt="Danilyn profile - from Cloudinary file server"
+                     onerror="this.onerror=null; this.src='https://placehold.co/400x400/ff69b4/white?text=Danilyn+Photo';">
+            </div>
+            <div class="image-source">
+                Profile image loaded from Cloudinary (File Server)
+                <span>external storage</span>
+            </div>
+            <div style="font-size:0.7rem; color:#5b6e8c; text-align:center; margin-top: 4px;">
+                Web server (HTML) + File server (image)
+            </div>
+        </div>
+
+        <!-- RIGHT: BIOGRAPHY Container (with "More about her" button) -->
+        <div class="right-column">
+            <div class="bio-title">
+                Biography
+            </div>
+            <div class="bio-text">
+                Danilyn Jugno Nibot is a 20-year-old born on November 14, 2005, in San Pedro, Naujan, Oriental Mindoro. 
+                She currently resides in Murangan, Alcate, Victoria, Oriental Mindoro, and she is the daughter of Danilo P. Nibot 
+                and Jocelyn L. Jugno. She is a determined and goal-oriented individual who values personal growth and continuous learning. 
+                Guided by her motto, <strong>"Always believe in yourself, if you don't, who will!"</strong>, Danilyn remains motivated 
+                to overcome challenges and achieve her goals.
+            </div>
+            <button class="more-btn" id="moreAboutBtn">More Info About Her</button>
+            <div style="margin-top: 8px; font-size: 0.7rem; color:#6b7280;">
+                Web server delivers content · File server delivers media
+            </div>
+        </div>
+    </div>
+
+    <div class="website-footer">
+        Web Server (GitHub Pages) + File Server (Cloudinary) — BSIT III F1 | Danilyn Jugno Nibot
+    </div>
+</div>
+
+<!-- MODAL for "More about her" content with image from file server - FULL IMAGE VISIBLE, NO SCROLL -->
+<div id="moreModal" class="modal">
+    <div class="modal-content">
+        <h3>More Info About Danilyn</h3>
+        <!-- Image container - shows full picture without cropping -->
+        <div class="modal-img-container">
+            <img class="modal-img" 
+                 src="https://res.cloudinary.com/dbx0pwzzz/image/upload/q_auto/f_auto/v1776230052/download_33_koc83b.jpg" 
+                 alt="Danilyn extra - from file server"
+                 onerror="this.onerror=null; this.src='https://placehold.co/500x300/ff69b4/white?text=Image+from+Cloudinary';">
+        </div>
+        <p>
+            Danilyn Jugno Nibot is currently a <strong>3rd year Bachelor of Science in Information Technology (BSIT)</strong> student 
+            at <strong>Mindoro State University (MinSU) Main Campus</strong>. Beyond her academic pursuits, she has a creative and 
+            active personality. She enjoys dancing and expressing her thoughts through writing poems. She is also fond of playing 
+            badminton during her free time. She is a proud cat lover and has a special fondness for the color pink, which reflects 
+            her vibrant and positive personality.
+        </p>
+        <div style="display: flex; justify-content: flex-end;">
+            <button class="close-modal" id="closeModalBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Modal functionality
+    const moreBtn = document.getElementById('moreAboutBtn');
+    const modal = document.getElementById('moreModal');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    moreBtn.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        // Prevent body scroll when modal is open
+        document.body.style.overflow = 'hidden';
+    });
+
+    closeBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'hidden';
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'hidden';
+        }
+    });
+</script>
+
+</body>
+</html>
